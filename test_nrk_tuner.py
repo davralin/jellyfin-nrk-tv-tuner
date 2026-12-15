@@ -7,6 +7,7 @@ from dataclasses import replace
 from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
+from xml.etree import ElementTree as ET
 
 import nrk_tuner
 
@@ -171,10 +172,13 @@ class EpgAndOutputTests(unittest.TestCase):
         m3u = nrk_tuner.serialize_m3u(channels)
         xmltv = nrk_tuner.serialize_xmltv(channels, programs)
         nrk_tuner.validate_outputs(channels, programs, m3u, xmltv)
+        xml_root = ET.fromstring(xmltv)
         self.assertIn('tvg-id="nrk1"', m3u)
         self.assertIn('source-url="https://tv.nrk.no/direkte/nrk1"', m3u)
         self.assertIn("url-tvg=", m3u)
         self.assertIn(b"News &amp; &lt;culture&gt;", xmltv)
+        self.assertEqual(xml_root.attrib["generator-info-name"], "NRK Jellyfin TV Tuner")
+        self.assertNotIn("GPT", xml_root.attrib["generator-info-name"])
 
     def test_failed_validation_preserves_existing_published_directory(self) -> None:
         channels = sample_channels()

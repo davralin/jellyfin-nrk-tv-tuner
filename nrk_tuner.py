@@ -457,7 +457,7 @@ def serialize_xmltv(channels: list[Channel], programs: list[Program]) -> bytes:
         {
             "source-info-url": GUIDE_URL,
             "source-info-name": "NRK TV Guide",
-            "generator-info-name": "NRK Jellyfin TV Tuner (OpenAI GPT-6 Luna)",
+            "generator-info-name": "NRK Jellyfin TV Tuner",
             "generator-info-url": REPOSITORY_URL,
         },
     )

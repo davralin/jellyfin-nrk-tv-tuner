@@ -1,13 +1,13 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davralin/jellyfin-nrk-tv-tuner/main/dist/guide.xml" x-tvg-url="https://raw.githubusercontent.com/davralin/jellyfin-nrk-tv-tuner/main/dist/guide.xml"
 #EXTINF:-1 tvg-id="nrk1" tvg-name="NRK1" tvg-logo="https://gfx.nrk.no/3v8jiEz2V1O8jLUkavef9A9-KL23EAnNFhJHRAEc971A" source-url="https://tv.nrk.no/direkte/nrk1" group-title="NRK",NRK1
-https://nrk-live2-no.telenorcdn.net/nrk1/muxed.m3u8?adap=small&aco=aac
+https://cdn0-47115-liveedge0.dna.contentdelivery.net/47115-liveedge0/nrk1/muxed.m3u8?adap=small&aco=aac
 #EXTINF:-1 tvg-id="nrk2" tvg-name="NRK2" tvg-logo="https://gfx.nrk.no/7DU7Vp685s1sDPV_aVZ-fgxcbcHHUn0cuDPeEwgrDBrA" source-url="https://tv.nrk.no/direkte/nrk2" group-title="NRK",NRK2
-https://nrk-live-no.akamaized.net/nrk2/muxed.m3u8?adap=small&aco=aac
+https://cdn0-47115-liveedge0.dna.contentdelivery.net/47115-liveedge0/nrk2/muxed.m3u8?adap=small&aco=aac
 #EXTINF:-1 tvg-id="nrk3" tvg-name="NRK3" tvg-logo="https://gfx.nrk.no/dOxvxswuPyzmqehSmMfN-APrOgcZLkdI1BLB0Hv8GRXw" source-url="https://tv.nrk.no/direkte/nrk3" group-title="NRK",NRK3
-https://cdn0-47115-liveedge0.dna.contentdelivery.net/47115-liveedge0/nrk3/muxed.m3u8?adap=small&aco=aac
+https://nrk-live-no.akamaized.net/nrk3/muxed.m3u8?adap=small&aco=aac
 #EXTINF:-1 tvg-id="nrktv8" tvg-name="NRK TV 8" tvg-logo="https://gfx.nrk.no/urxQMSXF-WnbfjBH5ke2igLGu4q-rq5OI5HxwBJNJmNg" source-url="https://tv.nrk.no/direkte/nrktv8" group-title="NRK",NRK TV 8
 https://nrk-live-world.akamaized.net/nrktv8/muxed.m3u8?adap=small&aco=aac
 #EXTINF:-1 tvg-id="nrksuper" tvg-name="NRK Super" tvg-logo="https://gfx.nrk.no/AxpwCTs_UKE2EoEXwiNYhg_NrogBQHrhPVbnt3-zIP2g" source-url="https://tv.nrk.no/direkte/nrksuper" group-title="NRK",NRK Super
 https://cdn0-47115-liveedge0.dna.contentdelivery.net/47115-liveedge0/nrksuper/muxed.m3u8?adap=small&aco=aac
 #EXTINF:-1 tvg-id="nrk_tegnspraak" tvg-name="NRK Tegnspråk" tvg-logo="https://gfx.nrk.no/dCujBX1j3q4wUh-MuD9MqglZbJvh-EOLvAW-n_tOE0uw" source-url="https://tv.nrk.no/direkte/nrk_tegnspraak" group-title="NRK",NRK Tegnspråk
-https://cdn0-47115-liveedge0.dna.contentdelivery.net/47115-liveedge0/nrk_tegnspraak/muxed.m3u8?adap=small&aco=aac
+https://nrk-live2-no.telenorcdn.net/nrk_tegnspraak/muxed.m3u8?adap=small&aco=aac
