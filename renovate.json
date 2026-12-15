@@ -4,6 +4,13 @@
   "dependencyDashboard": true,
   "packageRules": [
     {
+      "description": "Automerge updates after successful checks",
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    },
+    {
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions"
     }

@@ -39,7 +39,7 @@ The generated playlist and guide are metadata files that point to NRK-hosted mat
 
 `.github/workflows/smoke.yml` runs weekly and checks that the public channel page, one NRK stream metadata response and one EPG response remain readable. It does not publish files. Automated tests run for pushes and pull requests.
 
-The repository includes a Renovate configuration for dependency and GitHub Actions updates. To receive Renovate pull requests, install/enable the Renovate GitHub App for this repository; Renovate is a hosted service and cannot be activated by repository files alone.
+The repository includes a Renovate configuration for dependency and GitHub Actions updates. Major, minor and patch update PRs are configured to automerge after status checks pass. To receive Renovate pull requests and automerges, install/enable the Renovate GitHub App for this repository; Renovate is a hosted service and cannot be activated by repository files alone.
 
 ## Run locally
 
