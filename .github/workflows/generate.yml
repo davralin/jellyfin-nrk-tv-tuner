@@ -21,7 +21,7 @@ jobs:
           ref: main
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - name: Run tests
         run: python -m unittest -v
       - name: Generate and validate playlist and guide

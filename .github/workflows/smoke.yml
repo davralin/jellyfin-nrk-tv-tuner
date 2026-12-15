@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - name: Check public NRK sources without publishing
         run: python nrk_tuner.py --smoke-check --diagnostics smoke-diagnostics.json
       - name: Retain smoke diagnostics
