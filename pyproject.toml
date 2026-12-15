@@ -1,0 +1,13 @@
+[project]
+name = "jellyfin-nrk-tv-tuner"
+version = "1.0.0"
+description = "Generate Jellyfin M3U and XMLTV files from NRK public TV sources"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
