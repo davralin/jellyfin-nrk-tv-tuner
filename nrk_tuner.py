@@ -15,6 +15,7 @@ import re
 import shutil
 import sys
 import tempfile
+import time as time_module
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -48,6 +49,7 @@ PAGE_DATA_RE = re.compile(
 OSLO = ZoneInfo("Europe/Oslo")
 MAX_RESPONSE_BYTES = 12 * 1024 * 1024
 DEFAULT_SCHEDULE_DAYS = 7
+STREAM_RESOLVE_RETRY_DELAYS_SECONDS = (2, 5)
 
 
 class SourceError(RuntimeError):
@@ -230,12 +232,36 @@ def discover_channels(page: str) -> list[Channel]:
 
 def resolve_stream(channel: Channel) -> Channel:
     endpoint = f"{PSAPI_ORIGIN}/playback/manifest/channel/{channel.channel_id}"
-    payload = fetch_json(
-        endpoint,
-        accept="application/vnd.nrk.psapi+json; version=9; player=tv-web; device=browser",
-    )
-    if not isinstance(payload, dict) or payload.get("id") != channel.channel_id:
-        raise SourceError(f"NRK playback response does not match channel {channel.channel_id}")
+    accept = "application/vnd.nrk.psapi+json; version=9; player=tv-web; device=browser"
+    for attempt in range(len(STREAM_RESOLVE_RETRY_DELAYS_SECONDS) + 1):
+        payload = fetch_json(endpoint, accept=accept)
+        if not isinstance(payload, dict) or payload.get("id") != channel.channel_id:
+            raise SourceError(
+                f"NRK playback response does not match channel {channel.channel_id}"
+            )
+        if payload.get("playability") == "playable":
+            break
+
+        availability = payload.get("availability")
+        information = (
+            availability.get("information", "")
+            if isinstance(availability, dict)
+            else ""
+        )
+        if attempt == len(STREAM_RESOLVE_RETRY_DELAYS_SECONDS):
+            raise SourceError(
+                f"NRK channel remains not playable after {attempt + 1} checks: "
+                f"{channel.channel_id} (playability={payload.get('playability')!r}, "
+                f"information={information!r})"
+            )
+        delay = STREAM_RESOLVE_RETRY_DELAYS_SECONDS[attempt]
+        LOGGER.warning(
+            "NRK has not marked %s playable yet; retrying in %s seconds",
+            channel.channel_id,
+            delay,
+        )
+        time_module.sleep(delay)
+
     availability = payload.get("availability")
     if (
         not isinstance(availability, dict)
@@ -245,8 +271,6 @@ def resolve_stream(channel: Channel) -> Channel:
     live = availability.get("live")
     if not isinstance(live, dict) or live.get("type") != "channel":
         raise SourceError(f"NRK playback response is not a live channel: {channel.channel_id}")
-    if payload.get("playability") != "playable":
-        raise SourceError(f"NRK channel is not currently marked playable: {channel.channel_id}")
     playable = payload.get("playable")
     assets = playable.get("assets") if isinstance(playable, dict) else None
     if not isinstance(assets, list):

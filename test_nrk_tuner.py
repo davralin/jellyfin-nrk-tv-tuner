@@ -104,6 +104,59 @@ class PlaybackTests(unittest.TestCase):
             with self.assertRaisesRegex(nrk_tuner.SourceError, "external embedding"):
                 nrk_tuner.resolve_stream(channel)
 
+    def test_retries_temporary_unplayable_response(self) -> None:
+        channel = sample_channels()[0]
+        unavailable = {
+            "id": channel.channel_id,
+            "playability": "notPlayable",
+            "availability": {"information": "Temporarily unavailable"},
+        }
+        playable = {
+            "id": channel.channel_id,
+            "playability": "playable",
+            "availability": {
+                "externalEmbeddingAllowed": True,
+                "live": {"type": "channel"},
+            },
+            "playable": {
+                "assets": [
+                    {
+                        "url": "https://nrk-cdn.example/live.m3u8",
+                        "format": "HLS",
+                        "mimeType": "application/vnd.apple.mpegurl",
+                    }
+                ]
+            },
+        }
+        with (
+            patch.object(nrk_tuner, "fetch_json", side_effect=[unavailable, playable]) as fetch,
+            patch.object(nrk_tuner.time_module, "sleep") as sleep,
+        ):
+            resolved = nrk_tuner.resolve_stream(channel)
+        self.assertEqual(resolved.stream_url, "https://nrk-cdn.example/live.m3u8")
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once_with(nrk_tuner.STREAM_RESOLVE_RETRY_DELAYS_SECONDS[0])
+
+    def test_fails_after_bounded_unplayable_retries(self) -> None:
+        channel = sample_channels()[0]
+        unavailable = {
+            "id": channel.channel_id,
+            "playability": "notPlayable",
+            "availability": {"information": "Temporarily unavailable"},
+        }
+        with (
+            patch.object(
+                nrk_tuner, "fetch_json", return_value=unavailable
+            ) as fetch,
+            patch.object(nrk_tuner.time_module, "sleep"),
+        ):
+            with self.assertRaisesRegex(
+                nrk_tuner.SourceError,
+                "remains not playable after 3 checks.*Temporarily unavailable",
+            ):
+                nrk_tuner.resolve_stream(channel)
+        self.assertEqual(fetch.call_count, 3)
+
 
 class EpgAndOutputTests(unittest.TestCase):
     def test_parses_official_planned_times_and_skips_no_transmission(self) -> None:
